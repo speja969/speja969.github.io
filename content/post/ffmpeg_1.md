@@ -12,10 +12,6 @@ thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
 lastmod: "2026-12-18"
 ---
 
-{{% notice info "Ažurirano decembra 2026." %}}
-Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1). Izmene su označene sa **(2026)**.
-{{% /notice %}}
-
 ------------------------------------------------------------------------
 
 ## ***FFmpeg* - konverzija i titlovi** {#_ffmpeg_---konverzija-i-titlovi}
@@ -286,7 +282,7 @@ ffmpeg -i imput.mp4 -c:v libx265 -crf 23 -x265-params pools=6 output.mp4
 for i in *.mp4; do ffmpeg -i "$i" -c:v libx265 -crf 23 -x265-params pools=4 "${i%.mp4}-H.265.mp4"; done
 ```
 
-**Novo (2026): AV1.** Noviji kodek od H.265, koji pri istom kvalitetu daje još manji fajl. FFmpeg iz Debiana ga ima (SVT-AV1):
+**AV1.** Noviji kodek od H.265, koji pri istom kvalitetu daje još manji fajl. FFmpeg iz Debiana ga ima (SVT-AV1):
 
 ```bash
 ffmpeg -i imput.mp4 -c:v libsvtav1 -crf 35 -preset 8 -c:a copy output.mkv
@@ -305,7 +301,7 @@ ffmpeg -i imput.mp4 -c:v libsvtav1 -crf 35 -preset 8 -c:a copy output.mkv
 ------------------------------------------------------------------------
 
 Neka nam testni fajl bude [*Auntie Edna*](https://vimeo.com/311038206).  
-Ako još niste instalirali *yt-dlp* evo komande **(2026)**: *youtube-dl* se više ne razvija, a njegov naslednik *yt-dlp* je u Debianu.
+Ako još niste instalirali *yt-dlp* evo komande:
 
 ```bash
 sudo apt install yt-dlp
@@ -318,7 +314,7 @@ cd /folder/gde/vrsimo/konverziju
 yt-dlp -F https://vimeo.com/311038206
 ```
 
-Dobićemo ovako nešto (slika je iz 2021, danas su oznake formata drugačije):  
+Dobićemo ovako nešto:  
 ![](/img/ffmpeg_1/youtube-dl.png)  
 Izaberemo jednu od ponuđenih opcija sa najvećom rezolucijom (ja sam uzeo poslednju):
 
@@ -326,7 +322,7 @@ Izaberemo jednu od ponuđenih opcija sa najvećom rezolucijom (ja sam uzeo posle
 yt-dlp -f OZNAKA -o Auntie_Edna.mp4 https://vimeo.com/311038206
 ```
 
-**(2026)** Umesto OZNAKA upišite oznaku formata iz prve kolone spiska (2021. je to bila *dash-fastly_skyfire-video-1197402664*). Opcija `-o` odmah daje ime fajlu.
+Umesto OZNAKA upišemo oznaku formata iz prve kolone spiska. Opcija `-o` odmah daje ime fajlu.
 
 Sad skinimo titl [odavde](https://titlovi.com/titlovi/auntie-edna-318598/).
 
@@ -334,6 +330,22 @@ Imamo video fajl ***Auntie_Edna.mp4*** i titl (Auntie.Edna.2018.720p.BluRay.x264
 
 ```bash
 mv Auntie.Edna.2018.720p.BluRay.x264-[YTS.AM].srt titl.srt
+```
+
+**Titl u UTF-8 ili u CP1250?** Titlovi za srpski se sve češće nude u UTF-8, jer se on svuda ispravno prikazuje. Proverimo:
+
+```bash
+file -i titl.srt
+```
+
+- `charset=utf-8` → iz komandi izbacimo `-sub_charenc CP1250`, odnosno `:charenc=CP1250`
+- `charset=unknown-8bit` → ostaje `CP1250` za latinicu, a za ćirilicu je `CP1251`
+
+Ako kodna strana ne odgovara, FFmpeg stane sa greškom (*Unable to recode…* ili *Invalid data…*).  
+Može i jednom zauvek: pretvorimo titl u UTF-8, pa dalje koristimo komande bez `charenc`:
+
+```bash
+iconv -f CP1250 -t UTF-8 titl.srt > titl-utf8.srt   # za ćirilicu: -f CP1251
 ```
 
 ------------------------------------------------------------------------

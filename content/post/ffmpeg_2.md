@@ -11,10 +11,6 @@ thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
 lastmod: "2026-12-18"
 ---
 
-{{% notice info "Ažurirano decembra 2026." %}}
-Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1). Izmene su označene sa **(2026)**.
-{{% /notice %}}
-
 ------------------------------------------------------------------------
 
 ## ***FFmpeg* - napredne opcije** {#_ffmpeg_---napredne-opcije}
@@ -208,14 +204,8 @@ ffmpeg -i 36.MOV -itsoffset -0.25 -i 36.wav -map 0:v -map 1:a -c copy -y 36-enco
 > A possible way to automatically parse the audio codec and name the audio file accordingly would be:
 >
 > ```bash
-> for file in *mp4 *avi; do ffmpeg -i "$file" -vn -acodec copy "$file".`ffprobe "$file" 2>&1 |sed -rn 's/.*Audio: (...), .*/\1/p'`; done
+> for file in *mp4 *avi; do ext=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file"); ffmpeg -i "$file" -vn -acodec copy "${file%.*}.$ext"; done
 > ```
-
-**(2026)** Ova petlja danas ne radi: FFmpeg iza imena kodeka ispisuje i dodatne podatke (npr. *aac (LC)*), pa *sed* ne nađe ništa i fajl ostane bez nastavka. Pouzdanije je pitati *ffprobe* direktno:
-
-```bash
-for file in *mp4 *avi; do ext=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file"); ffmpeg -i "$file" -vn -acodec copy "${file%.*}.$ext"; done
-```
 >
 > Note that this command uses sed to parse output from ffprobe for each file, it assumes a 3-letter \>audio codec name (e.g. mp3, ogg, aac) and will break with anything different.
 
@@ -369,8 +359,6 @@ ffmpeg -i audio.xxx -c:a flac audio.flac
 You can modify a video file directly without having to re-encode the video stream.  
 However the audio stream will have to be re-encoded.
 
-**(2026)** Opcija *-map_channel* izbačena je u FFmpeg-u 7.0; isto se radi filterom *pan*.
-
 **Left channel to mono:**
 
 ```bash
@@ -479,8 +467,6 @@ ffmpeg -i source.mov -i watermark.png -filter_complex "overlay=x=(main_w-overlay
 ------------------------------------------------------------------------
 
 ### **Concat a video with a reversed copy of itself for ping-pong looping effect** {#concat-a-video-with-a-reversed-copy-of-itself-for-ping-pong-looping-effect}
-
-**(2026)** Filter *fifo* izbačen je u FFmpeg-u 7.0; video se sada deli filterom *split*:
 
 ```bash
 ffmpeg -i input.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[v]" -map "[v]" output.mp4

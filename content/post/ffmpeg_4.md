@@ -11,10 +11,6 @@ thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
 lastmod: "2026-12-18"
 ---
 
-{{% notice info "Ažurirano decembra 2026." %}}
-Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1). Izmene su označene sa **(2026)**.
-{{% /notice %}}
-
 ------------------------------------------------------------------------
 
 ## ***FFmpeg* - animirani GIF-ovi** {#_ffmpeg_---animirani-gif-ovi}
@@ -27,7 +23,7 @@ Kao što smo radili [ovde](/post/ffmpeg_1/#_titlovi_), daunlodujmo probni fajl s
 
 ```bash
 cd /folder/gde/vrsimo/konverziju
-yt-dlp -f 247+251 -o test.webm https://youtu.be/-2b79B6iaj8  # (2026) yt-dlp; -o odmah daje ime test.webm
+yt-dlp -f 247+251 -o test.webm https://youtu.be/-2b79B6iaj8  # -o daje ime fajlu: test.webm
 ```
 
 Naš probni fajl ima parametre:
@@ -132,10 +128,10 @@ mediainfo test_640_r20.gif
 Skinimo sa YouTube-a [ovaj](https://youtu.be/x1Os8NcSrbI) klip u najnižoj rezoluciji: 640x360 Px u MP4 formatu.
 
 ```bash
-yt-dlp -f 18 -o time_lapse_640x360.mp4 https://youtu.be/x1Os8NcSrbI  # (2026) yt-dlp
+yt-dlp -f 18 -o time_lapse_640x360.mp4 https://youtu.be/x1Os8NcSrbI
 ```
 
-**(2026)** Ako format 18 nije ponuđen, `yt-dlp -F` prikazuje spisak formata.
+Ako format 18 nije ponuđen, `yt-dlp -F` prikazuje spisak formata.
 
 Pogledajmo njegov mediainfo izveštaj:
 
@@ -171,7 +167,7 @@ Sasvim pristojno:
 
 ------------------------------------------------------------------------
 
-### **Novo (2026): bolje boje uz sopstvenu paletu** {#paleta}
+### **Bolje boje uz sopstvenu paletu** {#paleta}
 
 GIF može da ima najviše 256 boja. FFmpeg podrazumevano koristi opštu paletu, pa prelazi boja izgledaju „zrnasto“. Bolje je da FFmpeg prvo napravi paletu baš za ovaj klip (*palettegen*), pa da je primeni (*paletteuse*), sve u jednoj komandi:
 

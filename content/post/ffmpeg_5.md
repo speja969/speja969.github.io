@@ -11,10 +11,6 @@ thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
 lastmod: "2026-12-18"
 ---
 
-{{% notice info "Ažurirano decembra 2026." %}}
-Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1): sve rade bez izmena.
-{{% /notice %}}
-
 ------------------------------------------------------------------------
 
 ## ***FFmpeg* - rad sa audio fajlovima** {#_ffmpeg_---rad-sa-audio-fajlovima}
