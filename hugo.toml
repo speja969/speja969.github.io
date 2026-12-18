@@ -2,7 +2,7 @@
 baseURL = "https://speja969.github.io/"
 locale = "sr-Latn"
 defaultContentLanguage = "sr"
-title = "Debianjekremenkamen"   # „Debian je kremen kamen“ — rock stable
+title = "Debian je kremen kamen"   # rock stable
 copyright = "© 2019–2026 Peja Badžić"
 theme = "hugo-clarity"
 enableEmoji = false   # ":v:" u "-map 0:v:0" bi postalo emoji
