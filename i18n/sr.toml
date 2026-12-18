@@ -1,0 +1,53 @@
+# Srpski (latinica) prevod natpisa teme Clarity
+[read_more]
+other = "Opširnije"
+[copyright]
+other = "Autorska prava"
+[all_rights]
+other = "Sva prava zadržana"
+[share_on]
+other = "Podeli na"
+[featured_posts]
+other = "Izdvojeno"
+[recent_posts]
+other = "Najnovije"
+[404_title]
+other = "Izgubljeno"
+[could_not_find]
+other = "Stranica koju tražite ne postoji"
+[go_back]
+other = "Nazad"
+[translations]
+other = "Prevodi"
+[categories]
+other = "Kategorije"
+[tags]
+other = "Oznake"
+[series]
+other = "Serije"
+[all_categories]
+other = "Sve kategorije"
+[all_tags]
+other = "Sve oznake"
+[all_series]
+other = "Sve serije"
+[overview]
+other = "Pregled"
+[reading_time]
+other = "{{ .ReadingTime }} min čitanja"
+[series_posts]
+other = "Tekstovi u ovoj seriji"
+[quick_links]
+other = "Rezultati"
+[no_matches]
+other = "Nema rezultata"
+[search_field_placeholder]
+other = "Pretraži"
+[blog_search_field_placeholder]
+other = "Pretraži..."
+[search_results_label]
+other = "Rezultati pretrage"
+[short_search_query]
+other = "Upit je prekratak"
+[type_to_search]
+other = "Upiši pojam za pretragu"

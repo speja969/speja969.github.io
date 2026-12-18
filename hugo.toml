@@ -1,0 +1,84 @@
+# Hugo izvor sajta speja969.github.io (tema Clarity, https://github.com/chipzoller/hugo-clarity)
+baseURL = "https://speja969.github.io/"
+locale = "sr-Latn"
+defaultContentLanguage = "sr"
+title = "Clarity"
+copyright = "© 2019–2026 Peja Badžić"
+theme = "hugo-clarity"
+enableEmoji = false   # ":v:" u "-map 0:v:0" bi postalo emoji
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true          # <mark>, tabele i ostali HTML iz starih tekstova
+  [markup.goldmark.extensions]
+    typographer = false    # inače "--" postaje crta, a navodnici se menjaju (komande u tekstu!)
+  [markup.goldmark.parser.attribute]
+    title = true           # ## Naslov {#id} — stari linkovi na odeljke
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = true         # tema traži true, inače dugme za brojeve linija ne radi
+    lineNumbersInTable = false
+    noClasses = false
+    tabWidth = 2
+
+[privacy.youtube]
+  privacyEnhanced = true
+
+[params]
+  author = { name = "Peja Badžić" }
+  introDescription = "Inženjer, Linux entuziast, učenik, učitelj."
+  logo = "logos/hiclipart.com.png"
+  fallBackOgImage = "logos/hiclipart.com.png"
+  mainSections = ["post"]
+  blogDir = "post"
+  enableSearch = true
+  numberOfTagsShown = 14
+  codeMaxLines = 15
+  codeLineNumbers = true
+  mobileNavigation = "left"
+  usePageBundles = false
+  imagesDir = "images/"
+  iconsDir = "icons/"
+  fontsDir = "fonts/"
+
+[menus]
+  [[menus.main]]
+    name = "Početna"
+    url = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Arhiva"
+    url = "/post/"
+    weight = 2
+  [[menus.main]]
+    name = "O blogu"
+    url = "/about/"
+    weight = 3
+  [[menus.social]]
+    name = "github"
+    url = "https://github.com/speja969"
+    weight = 1
+  [[menus.social]]
+    name = "youtube"
+    url = "https://www.youtube.com/channel/UC9Ob2uUcdnRgk8iYppJUWxg"
+    weight = 2
+  [[menus.social]]
+    name = "gitlab"
+    url = "https://gitlab.com/speja969"
+    weight = 3
+  [[menus.social]]
+    name = "rss"
+    url = "index.xml"
+    weight = 4
