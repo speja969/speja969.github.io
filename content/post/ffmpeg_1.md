@@ -213,27 +213,27 @@ ffmpeg -i https://www.countryvetclinic.com/wp-content/uploads/2019/05/Pexels-Vid
 ------------------------------------------------------------------------
 
 - Hajde da razmotrimo scenario u kome nam je zadato da veličinu fajla svedemo na određenu vrednost i to promenom bitrejta.  
-  Naš fajl ***Auntie.Edna.2018.1080p.BluRay.x264-\[YTS.AM\].mp4*** ima bitrejt 2150 kb/s , dužinu 5 min 8 s = 308 s i veličinu ~84 MB.  
-  Zadatak je da fajl ne pređe 80 MB.
+  Naš fajl ***tos_klip.mp4*** ima bitrejt 4257 kb/s, dužinu 70 s i veličinu ~37 MB.  
+  Zadatak je da fajl ne pređe 20 MB.
 
-> 1 byte = 0.008192 kb \# jedan bajt je jednak 8192 milionita dela kilobita.  
-> 1 MB = 1000000 byte = 1000000 x 0.008192 = 8192 kb (kilobita)
+> 1 byte = 0.008 kb \# jedan bajt je jednak osam hiljaditih delova kilobita.  
+> 1 MB = 1000000 byte = 1000000 x 0.008 = 8000 kb (kilobita)
 >
 > Formula je: **bitrejt (kb/s) = veličina fajla (kb)/ vreme trajanja (s)**
 >
 > Konvertujemo megabajte u kilobite (MB u kb):  
-> 80 MB x 8192 = 655360 kb
+> 20 MB x 8000 = 160000 kb
 >
-> Ukupni bitrejt (video + audio) = 655360/308 = 2127 kb/s  
-> 2127 - 128 = 1999 kb/s \# kad oduzmemo 128 za audio strim, za video ostaje 1999
+> Ukupni bitrejt (video + audio) = 160000/70 = 2286 kb/s  
+> 2286 - 128 = 2158 kb/s \# kad oduzmemo 128 za audio strim, za video ostaje 2158; zaokružimo naniže na 2100 da ostane mala rezerva
 
 Sad ide transkodiranje u 2 prolaza:
 
 ```bash
-ffmpeg -y -i Auntie.Edna.2018.1080p.BluRay.x264-\[YTS.AM\].mp4 -c:v libx264 -b:v 1999k -pass 1 -an -f null /dev/null && ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-\[YTS.AM\].mp4 -c:v libx264 -b:v 1999k -pass 2 -c:a aac -b:a 128k Auntie.Edna.80MB.mp4
+ffmpeg -y -i tos_klip.mp4 -c:v libx264 -b:v 2100k -pass 1 -an -f null /dev/null && ffmpeg -i tos_klip.mp4 -c:v libx264 -b:v 2100k -pass 2 -c:a aac -b:a 128k tos_20MB.mp4
 ```
 
-**Rezultat: fajl veličine 78,5 MB**
+**Rezultat: fajl veličine 19,7 MB**
 
 ------------------------------------------------------------------------
 
@@ -300,37 +300,14 @@ ffmpeg -i imput.mp4 -c:v libsvtav1 -crf 35 -preset 8 -c:a copy output.mkv
 
 ------------------------------------------------------------------------
 
-Neka nam testni fajl bude [*Auntie Edna*](https://vimeo.com/311038206).  
-Ako još niste instalirali *yt-dlp* evo komande:
-
-```bash
-sudo apt install yt-dlp
-```
-
-daunlodujmo Ednu u maksimalnoj ponuđenoj rezoluciji (1728x1080):
+Neka nam testni fajl bude isečak iz filma [*Tears of Steel*](https://mango.blender.org/) ((CC) Blender Foundation, licenca [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), a uz njega srpski titl. Skinimo ih sa ovog sajta:
 
 ```bash
 cd /folder/gde/vrsimo/konverziju
-yt-dlp -F https://vimeo.com/311038206
+wget https://speja969.github.io/files/tos/tos_klip.mp4 https://speja969.github.io/files/tos/titl.srt
 ```
 
-Dobićemo ovako nešto:  
-![](/img/ffmpeg_1/youtube-dl.png)  
-Izaberemo jednu od ponuđenih opcija sa najvećom rezolucijom (ja sam uzeo poslednju):
-
-```bash
-yt-dlp -f OZNAKA -o Auntie_Edna.mp4 https://vimeo.com/311038206
-```
-
-Umesto OZNAKA upišemo oznaku formata iz prve kolone spiska. Opcija `-o` odmah daje ime fajlu.
-
-Sad skinimo titl [odavde](https://titlovi.com/titlovi/auntie-edna-318598/).
-
-Imamo video fajl ***Auntie_Edna.mp4*** i titl (Auntie.Edna.2018.720p.BluRay.x264-\[YTS.AM\].srt) koji ćemo preimenovati u ***titl.srt***.
-
-```bash
-mv Auntie.Edna.2018.720p.BluRay.x264-[YTS.AM].srt titl.srt
-```
+Imamo video fajl ***tos_klip.mp4*** (1920x800, 70 sekundi) i titl ***titl.srt*** (latinica, CP1250). Za probu su tu i [titl-utf8.srt](/files/tos/titl-utf8.srt) (latinica, UTF-8) i [titl-cirilica.srt](/files/tos/titl-cirilica.srt) (ćirilica, CP1251).
 
 **Titl u UTF-8 ili u CP1250?** Titlovi za srpski se sve češće nude u UTF-8, jer se on svuda ispravno prikazuje. Proverimo:
 
@@ -353,104 +330,105 @@ iconv -f CP1250 -t UTF-8 titl.srt > titl-utf8.srt   # za ćirilicu: -f CP1251
 ### **Ugradićemo titl u fajl kao njegov sastavni deo bez re-enkodiranja:** {#ugradićemo-titl-u-fajl-kao-njegov-sastavni-deo-bez-re-enkodiranja}
 
 ```bash
-ffmpeg -i Auntie_Edna.mp4 -sub_charenc CP1250 -i titl.srt -map 0:v -map 0:a -c copy -map 1 -c:s:0 mov_text -metadata:s:s:0 language=srp Auntie_Edna_sa_titlom.mp4
+ffmpeg -i tos_klip.mp4 -sub_charenc CP1250 -i titl.srt -map 0:v -map 0:a -c copy -map 1 -c:s:0 mov_text -metadata:s:s:0 language=srp tos_sa_titlom.mp4
 ```
 
 ------------------------------------------------------------------------
 
-1.  U fajl *Auntie_Edna_sa_titlom.mp4* je ugrađen titl uz audio i video komponentu:  
+1.  U fajl *tos_sa_titlom.mp4* je ugrađen titl uz audio i video komponentu:  
     ![mediainfo-gui](/img/ffmpeg_1/ugradjen_titl.png "mediainfo-gui")
 
 2.  Ugrađivanje titla u ***mkv*** fajl:
 
-    ```
-    ffmpeg -i input.mkv -sub_charenc CP1250 -i subtitle.srt -map 0:v -map 0:a -c copy -map 1 -c:s:0 srt -metadata:s:s:0 language=srp output.mkv
+    ```bash
+    ffmpeg -i tos_klip.mp4 -sub_charenc CP1250 -i titl.srt -map 0:v -map 0:a -c copy -map 1 -c:s:0 srt -metadata:s:s:0 language=srp tos_sa_titlom.mkv
     ```
 
-3.  Ili ugrađivanje više titlova u ***mkv*** fajl:
+3.  Ili ugrađivanje više titlova u ***mkv*** fajl, recimo latinice i ćirilice:
 
     ```bash
-    ffmpeg -i input.mp4       -i subtitle_eng.srt -i subtitle_fre.srt \
-           -map 0:v -map 0:a  -map 1              -map 2              \
-           -c:v copy -c:a copy -c:s copy                              \
-           -metadata:s:s:0 language=eng -metadata:s:s:1 language=fre  \
-      output.mkv
+    ffmpeg -i tos_klip.mp4 -sub_charenc CP1250 -i titl.srt -sub_charenc CP1251 -i titl-cirilica.srt \
+           -map 0:v -map 0:a -map 1 -map 2                                          \
+           -c:v copy -c:a copy -c:s srt                                             \
+           -metadata:s:s:0 language=srp -metadata:s:s:0 title=Latinica              \
+           -metadata:s:s:1 language=srp -metadata:s:s:1 title=Ćirilica              \
+      tos_dva_titla.mkv
     ```
 
 ### **Nalepićemo titl na video kao sastavni deo slike uz re-enkodiranje:** {#nalepićemo-titl-na-video-kao-sastavni-deo-slike-uz-re-enkodiranje}
 
-1.  Titl žute boje,sa transparentnom pozadinom, font Arial 24, testni fajl promenjen u ***Auntie.Edna.2018.1080p.BluRay.x264-\[YTS.AM\].mp4***:
+1.  Titl žute boje, sa transparentnom pozadinom, font Arial 24:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H100000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" Auntie-Edna.mp4
+    ffmpeg -i tos_klip.mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H00000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" tos_zuti.mp4
     ```
 
-    ![](/img/ffmpeg_1/Edna-1.png)
+    ![](/img/ffmpeg_1/tos-1.png)
 
 2.  Titl isti kao u prethodnom slučaju ali sa crnom pozadinom:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H100000000,Outline=1,BorderStyle=3,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" Auntie--Edna.mp4
+    ffmpeg -i tos_klip.mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H00000000,Outline=1,BorderStyle=3,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" tos_crna_pozadina.mp4
     ```
 
-    ![](/img/ffmpeg_1/Edna-2.png)
+    ![](/img/ffmpeg_1/tos-2.png)
 
 3.  Crna boja je u redu ako je na fajl već nalepljen neki strani titl koji odvlači pažnju. Obično to nije tako drastično, pa vizuelno više prija polutransparentna pozadina:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='BackColour=&H80000000,Fontname=Arial,Fontsize=22,OutlineColour=&H100000000,Outline=1,BorderStyle=4,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" Auntie__Edna.mp4
+    ffmpeg -i tos_klip.mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='BackColour=&H80000000,Fontname=Arial,Fontsize=22,OutlineColour=&H00000000,Outline=1,BorderStyle=4,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" tos_poluprovidna.mp4
     ```
 
-    ![](/img/ffmpeg_1/Edna-22.png)
+    ![](/img/ffmpeg_1/tos-3.png)
 
 4.  Transparentna pozadina titlova + enkodirano *-crf 28 u x265*;  
-    fajl smanjen sa **84 na 29** MB:
+    fajl smanjen sa **37,3 na 9,5** MB:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H100000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" -c:v libx265 -crf 28 Auntie---Edna.mp4
+    ffmpeg -i tos_klip.mp4 -vf "subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H00000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" -c:v libx265 -crf 28 tos_x265.mp4
     ```
 
-    ![](/img/ffmpeg_1/Edna-3.png)
+    ![](/img/ffmpeg_1/tos-4.png)
 
-5.  Prethodne operacije smo obavljali ostavljajući nepromenjenu rezoluciju *1920x808* što odgovara dijagonali (*Aspect Ratio*) od **2,4:1**.  
+5.  Prethodne operacije smo obavljali ostavljajući nepromenjenu rezoluciju *1920x800* što odgovara dijagonali (*Aspect Ratio*) od **2,4:1**.  
     Vidimo iz predloženih [rezolucija](#tabela_16_9) da FFmpeg "voli" standardni odnos **16:9**.  
-    Evo kako bi smo skalirali naš video fajl sa 1920x808 \[A.R - 2.40:1\] na 1280:720 \[A.R. - 16:9\] uz zadržavanje proporcija slike, dakle popunjavanje praznog prostora crnim trakama:
+    Evo kako bi smo skalirali naš video fajl sa 1920x800 \[A.R - 2.40:1\] na 1280:720 \[A.R. - 16:9\] uz zadržavanje proporcija slike, dakle popunjavanje praznog prostora crnim trakama:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1" Auntie.-.Edna.mp4
+    ffmpeg -i tos_klip.mp4 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1" tos_720p.mp4
     ```
 
-    ![](/img/ffmpeg_1/skalirano_HD.png)
+    ![](/img/ffmpeg_1/tos-720p.png)
 
 6.  Ako skaliranje na različitu rezoluciju iskombinujemo sa lepljenjem titlova, dobićemo:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -filter_complex "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1,setsar=1,subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=20,OutlineColour=&H100000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'[v]" -map "[v]" -map 0:a -c:a copy Auntie-.-Edna.mp4
+    ffmpeg -i tos_klip.mp4 -filter_complex "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1,setsar=1,subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=20,OutlineColour=&H00000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'[v]" -map "[v]" -map 0:a -c:a copy tos_720p_titl.mp4
     ```
 
-    ![](/img/ffmpeg_1/skalirano_titlovi.png)
+    ![](/img/ffmpeg_1/tos-720p-titl.png)
 
 7.  Ima tu još prostora ispod titla, hajde da maksimalno iskoristimo crnu traku:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -filter_complex "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1,setsar=1,subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=20,OutlineColour=&H100000000,Outline=1,Alignment=2,MarginV=1,Shadow=1,PrimaryColour=&H0000FFFF'[v]" -map "[v]" -map 0:a -c:a copy Auntie-..-Edna.mp4
+    ffmpeg -i tos_klip.mp4 -filter_complex "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1,setsar=1,subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=20,OutlineColour=&H00000000,Outline=1,Alignment=2,MarginV=1,Shadow=1,PrimaryColour=&H0000FFFF'[v]" -map "[v]" -map 0:a -c:a copy tos_720p_titl_dole.mp4
     ```
 
-![](/img/ffmpeg_1/skalirano_MarginV_1.png)
+    ![](/img/ffmpeg_1/tos-720p-titl-dole.png)
 
 8.  Ako bi uz sve iz prethodne tačke dodali re-enkodiranje u H265 da bi smanjili veličinu fajla:
 
     ```bash
-    ffmpeg -i Auntie.Edna.2018.1080p.BluRay.x264-[YTS.AM].mp4 -filter_complex "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1,setsar=1,subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=20,OutlineColour=&H100000000,Outline=1,Alignment=2,MarginV=1,Shadow=1,PrimaryColour=&H0000FFFF'[v]" -map "[v]" -map 0:a -c:a copy -c:v libx265 -crf 28 Auntie-Edna.mp4
+    ffmpeg -i tos_klip.mp4 -filter_complex "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1,setsar=1,subtitles=titl.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=20,OutlineColour=&H00000000,Outline=1,Alignment=2,MarginV=1,Shadow=1,PrimaryColour=&H0000FFFF'[v]" -map "[v]" -map 0:a -c:a copy -c:v libx265 -crf 28 tos_720p_titl_x265.mp4
     ```
 
-![](/img/ffmpeg_1/skalirano_MarginV_1_H265.png)
+    ![](/img/ffmpeg_1/tos-720p-titl-x265.png)
 
 9.  Kako bi recimo isekli deo fajla i na njega nalepili titl.  
     Evo primera kako iz desete epizode šeste sezone *Game of Thrones* izrenderovati titl na segment od **00:57:14** do **01:01:51** u kome *Lyanna Mormont* drži istorijski govor Severnjacima:
 
     ```bash
-    ffmpeg -ss 00:57:14 -to 01:01:51 -copyts -i GoT.S06E10.mkv -vf "subtitles=GoT.S06E10.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H100000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" -c:a copy -ss 00:57:14 -y king_in_the_north.mp4
+    ffmpeg -ss 00:57:14 -to 01:01:51 -copyts -i GoT.S06E10.mkv -vf "subtitles=GoT.S06E10.srt:charenc=CP1250:force_style='Fontname=Arial,Fontsize=24,OutlineColour=&H00000000,Outline=1,Alignment=2,Shadow=1,PrimaryColour=&H0000FFFF'" -c:a copy -ss 00:57:14 -y king_in_the_north.mp4
     ```
 
 {{< youtube my2r8tVEqsQ >}}

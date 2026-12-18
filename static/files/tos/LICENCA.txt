@@ -1,0 +1,8 @@
+Tears of Steel (isečak, prvih 70 sekundi)
+(CC) Blender Foundation | mango.blender.org
+Licenca: Creative Commons Attribution 3.0 (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Srpski titl (titl.srt - latinica CP1250, titl-utf8.srt - latinica UTF-8,
+titl-cirilica.srt - ćirilica CP1251) je prilagođen hrvatskom titlu iz
+Blenderovog projekta Tears of Steel; ista licenca, CC BY 3.0.
