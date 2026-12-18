@@ -9,7 +9,12 @@ summary: "FFmpeg - konverzija i titlovi. FFmpeg je moćno parče softvera sposob
 description: "FFmpeg - konverzija i titlovi. FFmpeg je moćno parče softvera sposobno da dekodira, enkodira, transkodira, strimuje, filtrira i pušta skoro sve poznate formate medijskih fajlova, počev od onih zastarelih pa do savrmenih tek uvedenih u primenu."
 featured: true
 thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
+lastmod: "2026-12-18"
 ---
+
+{{% notice info "Ažurirano decembra 2026." %}}
+Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1). Izmene su označene sa **(2026)**.
+{{% /notice %}}
 
 ------------------------------------------------------------------------
 
@@ -281,6 +286,14 @@ ffmpeg -i imput.mp4 -c:v libx265 -crf 23 -x265-params pools=6 output.mp4
 for i in *.mp4; do ffmpeg -i "$i" -c:v libx265 -crf 23 -x265-params pools=4 "${i%.mp4}-H.265.mp4"; done
 ```
 
+**Novo (2026): AV1.** Noviji kodek od H.265, koji pri istom kvalitetu daje još manji fajl. FFmpeg iz Debiana ga ima (SVT-AV1):
+
+```bash
+ffmpeg -i imput.mp4 -c:v libsvtav1 -crf 35 -preset 8 -c:a copy output.mkv
+```
+
+*-crf* radi kao kod H.265 (veći broj, manji fajl i slabiji kvalitet), a *-preset* ide od 0 (najsporije, najbolje) do 13 (najbrže).
+
 ##  {#TITLOVI}
 
 ------------------------------------------------------------------------
@@ -292,33 +305,34 @@ for i in *.mp4; do ffmpeg -i "$i" -c:v libx265 -crf 23 -x265-params pools=4 "${i
 ------------------------------------------------------------------------
 
 Neka nam testni fajl bude [*Auntie Edna*](https://vimeo.com/311038206).  
-Ako još niste instalirali/ažurirali *youtube-dl* evo komande:
+Ako još niste instalirali *yt-dlp* evo komande **(2026)**: *youtube-dl* se više ne razvija, a njegov naslednik *yt-dlp* je u Debianu.
 
 ```bash
-sudo apt-get remove -y youtube-dl && sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl
+sudo apt install yt-dlp
 ```
 
 daunlodujmo Ednu u maksimalnoj ponuđenoj rezoluciji (1728x1080):
 
 ```bash
 cd /folder/gde/vrsimo/konverziju
-youtube-dl -F https://vimeo.com/311038206
+yt-dlp -F https://vimeo.com/311038206
 ```
 
-Dobićemo ovako nešto:  
+Dobićemo ovako nešto (slika je iz 2021, danas su oznake formata drugačije):  
 ![](/img/ffmpeg_1/youtube-dl.png)  
 Izaberemo jednu od ponuđenih opcija sa najvećom rezolucijom (ja sam uzeo poslednju):
 
 ```bash
-youtube-dl -f dash-fastly_skyfire-video-1197402664 https://vimeo.com/311038206
+yt-dlp -f OZNAKA -o Auntie_Edna.mp4 https://vimeo.com/311038206
 ```
+
+**(2026)** Umesto OZNAKA upišite oznaku formata iz prve kolone spiska (2021. je to bila *dash-fastly_skyfire-video-1197402664*). Opcija `-o` odmah daje ime fajlu.
 
 Sad skinimo titl [odavde](https://titlovi.com/titlovi/auntie-edna-318598/).
 
-Imamo video fajl (*Auntie Edna-311038206.mp4*) i titl (Auntie.Edna.2018.720p.BluRay.x264-\[YTS.AM\].srt) koje ćemo preimenovati u ***Auntie_Edna.mp4*** i ***titl.srt***.
+Imamo video fajl ***Auntie_Edna.mp4*** i titl (Auntie.Edna.2018.720p.BluRay.x264-\[YTS.AM\].srt) koji ćemo preimenovati u ***titl.srt***.
 
 ```bash
-mv 'Auntie Edna-311038206.mp4' Auntie_Edna.mp4
 mv Auntie.Edna.2018.720p.BluRay.x264-[YTS.AM].srt titl.srt
 ```
 

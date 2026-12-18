@@ -8,7 +8,12 @@ series: ["linux"]
 summary: "FFmpeg - rad sa audio fajlovima. Osnovna konverzija jednog audio formata u drugi (na primer MP3 u WMA): Konverzija WAV u MP3 uz redukovanje na 1 audio kanal (mono), audio bitrejt na 64 kbps i sample rate na 22050 Hz"
 description: "FFmpeg - rad sa audio fajlovima. Osnovna konverzija jednog audio formata u drugi (na primer MP3 u WMA): Konverzija WAV u MP3 uz redukovanje na 1 audio kanal (mono), audio bitrejt na 64 kbps i sample rate na 22050 Hz"
 thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
+lastmod: "2026-12-18"
 ---
+
+{{% notice info "Ažurirano decembra 2026." %}}
+Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1): sve rade bez izmena.
+{{% /notice %}}
 
 ------------------------------------------------------------------------
 

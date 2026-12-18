@@ -8,7 +8,12 @@ series: ["linux"]
 summary: "FFmpeg - animirani GIF-ovi. Kao što smo radili ovde , daunlodujmo probni fajl sa YouTube-a: Naš probni fajl ima parametre: dobijamo: General Complete name : test.webm Format : WebM Format version : Version 4 File size : 2.40 MiB Duration : 15 s 121 ms Overall bit rate : 1 331 kb/s Writing …"
 description: "FFmpeg - animirani GIF-ovi. Kao što smo radili ovde , daunlodujmo probni fajl sa YouTube-a: Naš probni fajl ima parametre: dobijamo: General Complete name : test.webm Format : WebM Format version : Version 4 File size : 2.40 MiB Duration : 15 s 121 ms Overall bit rate : 1 331 kb/s Writing …"
 thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
+lastmod: "2026-12-18"
 ---
+
+{{% notice info "Ažurirano decembra 2026." %}}
+Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1). Izmene su označene sa **(2026)**.
+{{% /notice %}}
 
 ------------------------------------------------------------------------
 
@@ -22,8 +27,7 @@ Kao što smo radili [ovde](/post/ffmpeg_1/#_titlovi_), daunlodujmo probni fajl s
 
 ```bash
 cd /folder/gde/vrsimo/konverziju
-youtube-dl -f 247+251 https://youtu.be/-2b79B6iaj8
-mv Tutorial\ video--2b79B6iaj8.webm test.webm  # preimenujmo fajl u test.webm
+yt-dlp -f 247+251 -o test.webm https://youtu.be/-2b79B6iaj8  # (2026) yt-dlp; -o odmah daje ime test.webm
 ```
 
 Naš probni fajl ima parametre:
@@ -128,13 +132,14 @@ mediainfo test_640_r20.gif
 Skinimo sa YouTube-a [ovaj](https://youtu.be/x1Os8NcSrbI) klip u najnižoj rezoluciji: 640x360 Px u MP4 formatu.
 
 ```bash
-youtube-dl -f 18 https://youtu.be/x1Os8NcSrbI
+yt-dlp -f 18 -o time_lapse_640x360.mp4 https://youtu.be/x1Os8NcSrbI  # (2026) yt-dlp
 ```
 
-Preimenujmo ga u time_lapse_640x360.mp4 i pogledajmo njegov mediainfo izveštaj:
+**(2026)** Ako format 18 nije ponuđen, `yt-dlp -F` prikazuje spisak formata.
+
+Pogledajmo njegov mediainfo izveštaj:
 
 ```bash
-mv 24\ Hour\ Time\ Lapse-x1Os8NcSrbI.mp4 time_lapse_640x360.mp4	
 mediainfo time_lapse_640x360.mp4
 ```
 
@@ -163,3 +168,17 @@ ffmpeg -i time_lapse_38_0.25.mp4 -r 20 -vf scale=512:-1 time_lapse_38_0.25.gif
 
 Sasvim pristojno:  
 ![Time Lapse](/img/ffmpeg_4/time_lapse_38_0.25.gif)
+
+------------------------------------------------------------------------
+
+### **Novo (2026): bolje boje uz sopstvenu paletu** {#paleta}
+
+GIF može da ima najviše 256 boja. FFmpeg podrazumevano koristi opštu paletu, pa prelazi boja izgledaju „zrnasto“. Bolje je da FFmpeg prvo napravi paletu baš za ovaj klip (*palettegen*), pa da je primeni (*paletteuse*), sve u jednoj komandi:
+
+```bash
+ffmpeg -i time_lapse_38_0.25.mp4 -vf "fps=20,scale=512:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" time_lapse_paleta.gif
+```
+
+- *fps=20* i *scale=512:-1* rade isto što i *-r 20* i *-vf scale=512:-1* gore
+- *flags=lanczos* daje oštrije smanjivanje slike
+- fajl ume da bude i veći od običnog GIF-a; ako treba manji, na kraj dodajte *paletteuse=dither=bayer:bayer_scale=5*

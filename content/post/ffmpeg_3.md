@@ -8,7 +8,12 @@ series: ["linux"]
 summary: "FFmpeg - kraćenje i spajanje. Uzmimo za dalje razmatranje 2 testna fajla: Evo koje parametre nam daje mediainfo za prvi: rezolucija = 1920x1080 Px, dijagonala = 16:9, bitrejt = 14.4 Mb/s, frejmrejt = 29.970 fps, dužina = 14 s 982 ms, video/H264"
 description: "FFmpeg - kraćenje i spajanje. Uzmimo za dalje razmatranje 2 testna fajla: Evo koje parametre nam daje mediainfo za prvi: rezolucija = 1920x1080 Px, dijagonala = 16:9, bitrejt = 14.4 Mb/s, frejmrejt = 29.970 fps, dužina = 14 s 982 ms, video/H264"
 thumbnail: "/img/ffmpeg_1/FFmpeg_logo_128.png"
+lastmod: "2026-12-18"
 ---
+
+{{% notice info "Ažurirano decembra 2026." %}}
+Komande su ponovo proverene i usklađene sa FFmpeg-om iz Debiana 13 *Trixie* (7.1) i Debiana 14 *Forky* (8.1): sve rade bez izmena.
+{{% /notice %}}
 
 ------------------------------------------------------------------------
 
