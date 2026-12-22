@@ -95,15 +95,17 @@ sudo apt install fonts-ubuntu
 ```
 
 > napomena:  
-> *fonts-ubuntu* je u *non-free* delu Debiana. Ako ga *apt* ne nađe, uključimo taj deo, pa ponovimo instalaciju:
+> *fonts-ubuntu* je u *non-free* delu Debiana. Ako ga *apt* ne nađe, uključimo i taj deo:
 >
 > ```bash
-> sudo sed -i.bak '/^deb/s/$/ non-free/' /etc/apt/sources.list
+> sudo apt modernize-sources -y
+> sudo sed -i.bak '/^Components:/s/$/ non-free/' /etc/apt/sources.list.d/debian.sources
 > sudo apt update
 > sudo apt install fonts-ubuntu
 > ```
 >
-> Može i bez njega, tada ostaje *default* font.
+> Prva komanda sređuje izvore paketa u format *deb822* (fajl *debian.sources*), koji Debian preporučuje od verzije 13. Ako su već u njemu, ne menja ništa.  
+> Može i bez fonta *Ubuntu*, tada ostaje *default* font.
 
 3.  Startujemo `lxappearance`. U tabu *Widget* izaberemo *Arc-Dark*, a klikom na *Default font* font *Ubuntu Regular*, veličina 10:
 
@@ -136,23 +138,32 @@ Odjavimo se i prijavimo ponovo. Od sada tamnu temu prate i ostali *Qt6* programi
 
 ------------------------------------------------------------------------
 
-Fajl menadžer se otvara stalno, pa mu treba prečica. Iskopiramo ceo blok u terminal i pritisnemo <mark style="background-color: lightblue"><strong><em>ENTER</em></strong></mark>:
+Fajl menadžer se otvara stalno, pa mu treba prečica. Za to postoji mala skripta, kojoj kažemo samo slovo i ime programa:
 
 ```bash
-cp --update=none /etc/xdg/openbox/rc.xml ~/.config/openbox/rc.xml
-grep -q '"W-f"' ~/.config/openbox/rc.xml || sed -i.bak '/<\/keyboard>/i\
-  <keybind key="W-f">\
-    <action name="Execute">\
-      <command>pcmanfm-qt</command>\
-    </action>\
-  </keybind>' ~/.config/openbox/rc.xml
-openbox --reconfigure
+sudo apt install --no-install-recommends wget
+wget -O ~/dodaj-precicu.sh https://speja969.github.io/files/dodaj-precicu.sh
+bash ~/dodaj-precicu.sh f pcmanfm-qt
 ```
 
 Od sada <mark style="background-color: lightblue"><strong><em>WIN+F</em></strong></mark> otvara PCManFM-Qt.
 
+Ako je <mark style="background-color: lightblue"><strong><em>WIN+F</em></strong></mark> već zauzet, skripta kaže koji program ga koristi i ponudi slobodna slova. Upišemo jedno od njih i prečica je tu:
+
+![Zauzeta prečica](/img/pcmanfm-qt/zauzeta_precica.png "WIN+F je zauzet, pa biramo slobodno slovo")
+
 > napomena:  
-> *OpenBox* čuva prečice u fajlu *~/.config/openbox/rc.xml*. Komanda ga napravi ako ga još nema, upiše prečicu samo ako <mark style="background-color: lightblue"><strong><em>WIN+F</em></strong></mark> nije već zauzet, a prethodnu verziju sačuva kao *rc.xml.bak*. Ko više voli ručno, isti blok od `<keybind key="W-f">` do `</keybind>` (bez kosih crta na kraju redova) može sam da upiše iznad reda `</keyboard>`.
+> *OpenBox* čuva prečice u fajlu *~/.config/openbox/rc.xml*. Skripta prethodnu verziju tog fajla ostavlja kao *rc.xml.bak*, a šta tačno radi može da se vidi [ovde](https://github.com/speja969/speja969.github.io/blob/master/static/files/dodaj-precicu.sh). Ko više voli ručno, iznad reda `</keyboard>` upiše:
+>
+> ```xml
+> <keybind key="W-f">
+>   <action name="Execute">
+>     <command>pcmanfm-qt</command>
+>   </action>
+> </keybind>
+> ```
+>
+> pa pokrene `openbox --reconfigure`.
 
 ------------------------------------------------------------------------
 
