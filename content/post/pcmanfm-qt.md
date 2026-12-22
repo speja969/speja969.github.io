@@ -95,7 +95,15 @@ sudo apt install fonts-ubuntu
 ```
 
 > napomena:  
-> *fonts-ubuntu* je u *non-free* delu Debiana. Ako ga *apt* ne nađe, u fajlu */etc/apt/sources.list* na kraj svakog reda koji počinje sa *deb* dodajte *contrib non-free*, pa `sudo apt update`. Može i bez njega, tada ostaje *default* font.
+> *fonts-ubuntu* je u *non-free* delu Debiana. Ako ga *apt* ne nađe, uključimo taj deo, pa ponovimo instalaciju:
+>
+> ```bash
+> sudo sed -i.bak '/^deb/s/$/ non-free/' /etc/apt/sources.list
+> sudo apt update
+> sudo apt install fonts-ubuntu
+> ```
+>
+> Može i bez njega, tada ostaje *default* font.
 
 3.  Startujemo `lxappearance`. U tabu *Widget* izaberemo *Arc-Dark*, a klikom na *Default font* font *Ubuntu Regular*, veličina 10:
 
@@ -128,30 +136,23 @@ Odjavimo se i prijavimo ponovo. Od sada tamnu temu prate i ostali *Qt6* programi
 
 ------------------------------------------------------------------------
 
-Fajl menadžer se otvara stalno, pa mu treba prečica. Ako još nemamo svoj *rc.xml*, najpre ga iskopiramo:
+Fajl menadžer se otvara stalno, pa mu treba prečica. Iskopiramo ceo blok u terminal i pritisnemo <mark style="background-color: lightblue"><strong><em>ENTER</em></strong></mark>:
 
 ```bash
 cp --update=none /etc/xdg/openbox/rc.xml ~/.config/openbox/rc.xml
-nano ~/.config/openbox/rc.xml
-```
-
-Pronađemo red `</keyboard>` i iznad njega dodamo:
-
-```xml
-<keybind key="W-f">
-  <action name="Execute">
-    <command>pcmanfm-qt</command>
-  </action>
-</keybind>
-```
-
-Sačuvamo, pa kažemo *OpenBox*-u da ponovo pročita podešavanja:
-
-```bash
+grep -q '"W-f"' ~/.config/openbox/rc.xml || sed -i.bak '/<\/keyboard>/i\
+  <keybind key="W-f">\
+    <action name="Execute">\
+      <command>pcmanfm-qt</command>\
+    </action>\
+  </keybind>' ~/.config/openbox/rc.xml
 openbox --reconfigure
 ```
 
 Od sada <mark style="background-color: lightblue"><strong><em>WIN+F</em></strong></mark> otvara PCManFM-Qt.
+
+> napomena:  
+> *OpenBox* čuva prečice u fajlu *~/.config/openbox/rc.xml*. Komanda ga napravi ako ga još nema, upiše prečicu samo ako <mark style="background-color: lightblue"><strong><em>WIN+F</em></strong></mark> nije već zauzet, a prethodnu verziju sačuva kao *rc.xml.bak*. Ko više voli ručno, isti blok od `<keybind key="W-f">` do `</keybind>` (bez kosih crta na kraju redova) može sam da upiše iznad reda `</keyboard>`.
 
 ------------------------------------------------------------------------
 
@@ -159,10 +160,10 @@ Od sada <mark style="background-color: lightblue"><strong><em>WIN+F</em></strong
 
 ------------------------------------------------------------------------
 
-1.  Za terminal i arhive koristim *Terminator* i *Xarchiver*. Ako ih nemate:
+1.  Da bi na desni klik mogli da pakujemo i raspakujemo arhive, treba nam *Xarchiver*:
 
 ```bash
-sudo apt install --no-install-recommends terminator xarchiver
+sudo apt install --no-install-recommends xarchiver
 ```
 
 2.  Iz taba *Edit* kliknemo na *Preferences*:
@@ -181,7 +182,7 @@ sudo apt install --no-install-recommends terminator xarchiver
 
 ![Advanced](/img/pcmanfm-qt/advanced.png "Advanced: terminal, administrator i arhive")
 
-*x-terminal-emulator* je terminal koji je u sistemu izabran kao podrazumevani (bira se sa `sudo update-alternatives --config x-terminal-emulator`). Ako želite baš određeni, upišite njegovo ime, na primer *terminator*. Druga stavka će nam zatrebati kad budemo otvarali foldere [kao administrator](#kao-administrator).
+*x-terminal-emulator* je terminal koji je u sistemu izabran kao podrazumevani (bira se sa `sudo update-alternatives --config x-terminal-emulator`). Ako želite baš određeni, upišite njegovo ime. Druga stavka će nam zatrebati kad budemo otvarali foldere [kao administrator](#kao-administrator).
 
 5.  Kliknemo na <mark style="background-color: lightblue"><strong><em>OK</em></strong></mark>, zatvorimo program i otvorimo ga ponovo:
 
